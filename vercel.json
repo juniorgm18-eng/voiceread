@@ -1,0 +1,6 @@
+{
+  "build": {
+    "flutter": "flutter build web"
+  },
+  "outputDirectory": "build/web"
+}

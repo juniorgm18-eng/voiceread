@@ -1,0 +1,14 @@
+# VoiceRead - Redirects (formato plano)
+# Format: from to status [query] [conditions]
+
+# SPA fallback - TODAS as rotas vão para index.html
+/*    /index.html   200
+
+# HTTP to HTTPS
+http://voiceread.netlify.app/*    https://voiceread.netlify.app/:splat    301!
+
+# API proxy (se usar backend externo)
+# /api/*    https://your-api.com/:splat    200
+
+# Legacy URLs redirect
+#/old-path    /new-path    301

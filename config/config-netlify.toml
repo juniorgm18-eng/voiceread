@@ -1,0 +1,91 @@
+# =============================================================================
+# VoiceRead - Netlify Configuration
+# Documentação: https://docs.netlify.com/configure-builds/file-based-configuration/
+# =============================================================================
+
+[build]
+  # Não usado no deploy drag-and-drop, mas útil para deploys via Git
+  publish = "build-web"
+  command = "echo 'Deploy via drag & drop - build já realizado'"
+
+[build.environment]
+  # Variáveis injetadas no build (se usar deploy via Git)
+  FLUTTER_VERSION = "3.16.0"
+  NODE_VERSION = "18"
+
+# =============================================================================
+# Redirects - Essencial para SPA (Flutter Web)
+# =============================================================================
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# Redirecionamento HTTP → HTTPS (genérico - funciona para qualquer domínio Netlify)
+[[redirects]]
+  from = "http://*:/*"
+  to = "https://*:splat"
+  status = 301
+  force = true
+
+# =============================================================================
+# Headers de Segurança e Performance
+# =============================================================================
+
+# Headers globais de segurança
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Segurança
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    
+    # CSP mais restritiva para produção (ajuste se tiver problemas)
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.google-analytics.com wss://*.firebaseio.com; frame-ancestors 'none';"
+
+# Cache agressivo para assets estáticos (Flutter)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/flutter.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/flutter_bootstrap.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache moderado para HTML (permite updates)
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# =============================================================================
+# Functions (Serverless) - Opcional para features futuras
+# =============================================================================
+[functions]
+  directory = "functions"
+  node_bundler = "esbuild"
+
+# =============================================================================
+# Plugins - Opcional
+# =============================================================================
+[[plugins]]
+  package = "@netlify/plugin-lighthouse"
+  
+  [plugins.inputs]
+    output_path = "docs/lighthouse-report.html"

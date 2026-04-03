@@ -1,0 +1,12 @@
+# VoiceRead - Robots.txt
+User-agent: *
+Allow: /
+
+# Crawl delay (opcional, para não sobrecarregar o servidor)
+Crawl-delay: 1
+
+# Bloquear caminhos sensíveis (se houver)
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_/
+Disallow: /assets/js/
