@@ -1,7 +1,0 @@
-{
-  "install": "git clone https://github.com/flutter/flutter.git -b stable --depth 1",
-  "build": {
-    "script": "export PATH=\"$PWD/flutter/bin:$PATH\" && flutter pub get && flutter build web --release",
-    "output": "build/web"
-  }
-}
