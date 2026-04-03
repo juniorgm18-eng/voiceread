@@ -1,6 +1,4 @@
 {
-  "build": {
-    "flutter": "flutter build web"
-  },
+  "buildCommand": "flutter build web",
   "outputDirectory": "build/web"
 }
